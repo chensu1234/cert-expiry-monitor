@@ -1,0 +1,37 @@
+# See https://www.toptal.com/developers/gitignore for most used patterns
+# Go
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+*.prof
+
+# cert-watcher specific
+cert-watcher
+data/
+log/*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# macOS
+.DS_Store
+
+# Build artifacts
+bin/
+dist/
+build/
+
+# SQLite DB
+*.db
+*.db-journal
+
+# Environment files
+.env
+.env.local

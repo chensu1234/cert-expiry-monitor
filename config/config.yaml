@@ -1,0 +1,77 @@
+# cert-watcher configuration example
+# Copy this file to config.yaml and customize for your environment.
+
+app:
+  log_level: info          # debug, info, warn, error
+  log_file: ./log/app.log  # Leave empty for stdout
+  db_path: ./data/certs.db
+
+monitor:
+  timeout: 10s
+  interval: 24h            # Used when --every is not specified
+  workers: 5               # Number of concurrent check workers
+
+# Notification channels
+notifiers:
+  # Email notifications via SMTP
+  - type: email
+    enabled: false
+    recipients:
+      - ops@example.com
+    smtp:
+      host: smtp.example.com
+      port: 587
+      username: alerts@example.com
+      password: your-password
+      from: cert-watcher@example.com
+
+  # Generic webhook (POST JSON)
+  - type: webhook
+    enabled: false
+    webhook_url: https://hooks.example.com/cert-alerts
+    method: POST
+    headers:
+      Authorization: "Bearer your-token"
+
+  # Slack incoming webhook
+  - type: slack
+    enabled: false
+    slack:
+      webhook_url: https://hooks.slack.com/services/YOUR/WEBHOOK/URL
+      channel: "#ops-alerts"
+      bot_name: cert-watcher
+
+  # Telegram bot
+  - type: telegram
+    enabled: false
+    telegram:
+      bot_token: "123456:ABCdefGHI"
+      chat_id: "987654321"
+      parse_mode: Markdown
+
+  # WeChat Work (企业微信) webhook
+  - type: wecom
+    enabled: false
+    wecom:
+      webhook_url: https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=YOUR-KEY
+      agent_id: "1000001"
+
+# Monitoring targets
+targets:
+  - host: example.com
+    port: 443
+    alert_before: 30
+    tags:
+      - production
+
+  - host: mail.example.com
+    port: 993
+    alert_before: 14
+    tags:
+      - mail
+
+  - host: ftp.example.com
+    port: 21
+    alert_before: 30
+    tags:
+      - ftp
