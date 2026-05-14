@@ -90,7 +90,7 @@ func TestCheckResultStatus(t *testing.T) {
 	}{
 		{
 			name:   "healthy",
-			result: models.CheckResult{NotAfter: now.AddDate(0, 1, 0)},
+			result: models.CheckResult{NotAfter: now.AddDate(0, 9, 0)},
 			want:   "HEALTHY",
 		},
 		{

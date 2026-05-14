@@ -76,7 +76,7 @@ func (c *Checker) Check(host string, port int) (models.CheckResult, error) {
 	defer conn.Close()
 
 	// Read the leaf certificate from the connection state
-	certs := conn.ConnectionState().Certificates
+	certs := conn.ConnectionState().PeerCertificates
 	if len(certs) == 0 {
 		result.Error = fmt.Errorf("no certificates returned")
 		return result, nil
@@ -87,14 +87,8 @@ func (c *Checker) Check(host string, port int) (models.CheckResult, error) {
 }
 
 // parseCert extracts metadata from an x509 certificate.
-func (c *Checker) parseCert(leaf tls.Certificate, result models.CheckResult) (models.CheckResult, error) {
-	// Parse the leaf certificate
-	x509Cert, err := x509.ParseCertificate(leaf.Certificate[0])
-	if err != nil {
-		result.Error = fmt.Errorf("failed to parse certificate: %w", err)
-		return result, nil
-	}
-
+func (c *Checker) parseCert(x509Cert *x509.Certificate, result models.CheckResult) (models.CheckResult, error) {
+	// Parse the leaf certificate (already parsed since x509Cert)
 	result.NotBefore = x509Cert.NotBefore
 	result.NotAfter = x509Cert.NotAfter
 	result.DaysUntilExpiry = int(time.Until(x509Cert.NotAfter).Hours() / 24)
@@ -149,7 +143,7 @@ func (c *Checker) CheckContext(ctx context.Context, host string, port int) (mode
 		}
 		defer dr.conn.Close()
 
-		certs := dr.conn.ConnectionState().Certificates
+		certs := dr.conn.ConnectionState().PeerCertificates
 		if len(certs) == 0 {
 			result.Error = fmt.Errorf("no certificates returned")
 			return result, nil
